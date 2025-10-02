@@ -1,0 +1,61 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace "com.shockwave.pdfium"
+    compileSdkVersion 35
+
+    defaultConfig {
+        minSdkVersion 24
+        targetSdkVersion 35
+
+
+        // Enable NDK abi filters
+//        ndk {
+//            abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+//        }
+//
+//        externalNativeBuild {
+//            cmake {
+//                // Pass any CMake arguments if required
+//                arguments "-DANDROID_STL=c++_shared"
+//            }
+//        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    sourceSets {
+        main {
+            jni.srcDirs = []          // disable automatic ndk-build
+            jniLibs.srcDir 'src/main/libs'
+        }
+    }
+
+//    externalNativeBuild {
+//        cmake {
+//            // Path to your CMakeLists.txt
+//            path "CMakeLists.txt"
+//            version "3.22.1" // (optional, pick version installed in Android Studio)
+//        }
+//    }
+//
+//    ndkVersion "29.0.14033849" // specify NDK version installed on your system
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    // Consider migrating from support-v4 to AndroidX if possible
+    api "androidx.core:core:1.13.1"
+    api "androidx.annotation:annotation:1.9.1"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
