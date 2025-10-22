@@ -1,6 +1,10 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+
+
+    id("com.google.gms.google-services")
+    id("com.google.firebase.crashlytics")
 }
 
 android {
@@ -43,7 +47,12 @@ android {
 dependencies {
 
     implementation(project(":android-pdf-viewer"))
+    implementation(project(":pdfiumAndroid"))
 
+
+    implementation(platform("com.google.firebase:firebase-bom:34.4.0"))
+    implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.firebase:firebase-crashlytics-ndk")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
