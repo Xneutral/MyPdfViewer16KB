@@ -31,10 +31,17 @@ android {
 
     sourceSets {
         main {
-            jni.srcDirs = []          // disable automatic ndk-build
+            jni.srcDirs = []     // disable automatic ndk-build
             jniLibs.srcDir 'src/main/libs'
         }
     }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+//    kotlinOptions {
+//        jvmTarget = '11'
+//    }
 
 //    externalNativeBuild {
 //        cmake {

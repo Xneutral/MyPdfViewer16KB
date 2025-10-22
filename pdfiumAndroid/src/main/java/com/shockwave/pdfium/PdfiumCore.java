@@ -93,6 +93,21 @@ public class PdfiumCore {
                                                   int sizeY, int rotate, double pageX, double pageY);
 
 
+    private native Boolean nativeSplitPdf(
+            String   inputPath ,
+            String outputPath,
+            int[] pages
+    );
+
+    public Boolean splitPdf(
+            String   inputPath ,
+            String outputPath,
+            int[] pages
+    ){
+        return nativeSplitPdf(inputPath, outputPath, pages);
+    }
+
+
     /* synchronize native methods */
     private static final Object lock = new Object();
     private static Field mFdField = null;
@@ -335,7 +350,7 @@ public class PdfiumCore {
                 try {
                     doc.parcelFileDescriptor.close();
                 } catch (IOException e) {
-                /* ignore */
+                    /* ignore */
                 }
                 doc.parcelFileDescriptor = null;
             }
